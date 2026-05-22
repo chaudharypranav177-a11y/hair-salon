@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nikhar Beauty Salon – Mehsana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #C9A96E;
+    --gold-light: #E8D5B0;
+    --gold-dark: #8B6914;
+    --rose: #D4847A;
+    --rose-light: #F5E6E4;
+    --cream: #FDF8F2;
+    --charcoal: #1A1410;
+    --brown: #3D2B1F;
+    --text-muted: #7A6558;
+    --white: #FFFFFF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(253,248,242,0.95);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--gold-light);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 3rem;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; color: var(--brown); letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--gold); font-style: italic; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--text-muted);
+    font-size: 0.9rem; font-weight: 500; letter-spacing: 0.05em;
+    text-transform: uppercase; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold); color: var(--white);
+    border: none; padding: 0.6rem 1.5rem;
+    border-radius: 2rem; font-size: 0.85rem; font-weight: 500;
+    letter-spacing: 0.05em; text-transform: uppercase;
+    cursor: pointer; transition: background 0.2s, transform 0.1s;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: var(--gold-dark); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--brown) 0%, #5C3D28 50%, var(--brown) 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 8rem 2rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5 L35 20 L50 20 L38 30 L42 45 L30 37 L18 45 L22 30 L10 20 L25 20Z' fill='none' stroke='%23C9A96E' stroke-width='0.5' opacity='0.15'/%3E%3C/svg%3E") repeat;
+    opacity: 0.4;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(201,169,110,0.2); border: 1px solid rgba(201,169,110,0.4);
+    color: var(--gold-light); padding: 0.4rem 1.2rem;
+    border-radius: 2rem; font-size: 0.8rem; letter-spacing: 0.1em;
+    text-transform: uppercase; margin-bottom: 1.5rem;
+    animation: fadeDown 0.6s ease both;
+  }
+  .hero-badge::before { content: '★'; color: var(--gold); }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    color: var(--white); line-height: 1.1;
+    animation: fadeDown 0.6s 0.1s ease both;
+  }
+  .hero h1 em { color: var(--gold); font-style: italic; display: block; }
+  .hero p {
+    color: rgba(255,255,255,0.75); font-size: 1.1rem;
+    max-width: 480px; line-height: 1.7; margin: 1.5rem auto;
+    animation: fadeDown 0.6s 0.2s ease both;
+  }
+  .hero-btns {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    animation: fadeDown 0.6s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--gold); color: var(--white);
+    padding: 0.9rem 2.2rem; border-radius: 2rem;
+    border: none; font-size: 1rem; font-weight: 500;
+    cursor: pointer; transition: all 0.2s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,169,110,0.4); }
+  .btn-secondary {
+    background: transparent; color: var(--white);
+    padding: 0.9rem 2.2rem; border-radius: 2rem;
+    border: 1px solid rgba(255,255,255,0.4); font-size: 1rem;
+    cursor: pointer; transition: all 0.2s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.1); }
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 4rem;
+    animation: fadeDown 0.6s 0.4s ease both;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; color: var(--gold); font-weight: 700;
+  }
+  .hero-stat .label { color: rgba(255,255,255,0.6); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* TRUST BAR */
+  .trust-bar {
+    background: var(--gold); padding: 1rem 3rem;
+    display: flex; align-items: center; justify-content: center;
+    gap: 3rem; flex-wrap: wrap;
+  }
+  .trust-item {
+    color: var(--white); font-size: 0.85rem; font-weight: 500;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .trust-item::before { content: '✦'; font-size: 0.6rem; opacity: 0.7; }
+
+  /* SECTIONS */
+  section { padding: 5rem 3rem; }
+  .section-tag {
+    display: inline-block; color: var(--gold);
+    font-size: 0.75rem; font-weight: 500; letter-spacing: 0.15em;
+    text-transform: uppercase; margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem); color: var(--brown); line-height: 1.2;
+  }
+  .section-title em { color: var(--gold); font-style: italic; }
+
+  /* SERVICES */
+  .services { background: var(--white); }
+  .services-header { text-align: center; margin-bottom: 3.5rem; }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem; max-width: 1100px; margin: 0 auto;
+  }
+  .service-card {
+    background: var(--cream); border: 1px solid var(--gold-light);
+    border-radius: 16px; padding: 2rem 1.5rem;
+    transition: all 0.25s; cursor: default; text-align: center;
+  }
+  .service-card:hover {
+    border-color: var(--gold); transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(201,169,110,0.2);
+  }
+  .service-icon {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--rose-light); margin: 0 auto 1rem;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+  }
+  .service-card h3 { font-size: 1rem; font-weight: 500; color: var(--brown); margin-bottom: 0.4rem; }
+  .service-card p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.5; }
+
+  /* WHY US */
+  .why-us {
+    background: var(--brown);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    align-items: center; max-width: 1200px; margin: 0 auto;
+    border-radius: 24px; padding: 4rem;
+  }
+  .why-us-left .section-title { color: var(--white); }
+  .why-us-left > p { color: rgba(255,255,255,0.7); line-height: 1.8; margin-top: 1rem; }
+  .why-features { display: flex; flex-direction: column; gap: 1.2rem; margin-top: 2rem; }
+  .why-feature { display: flex; align-items: flex-start; gap: 1rem; }
+  .why-feature-dot {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(201,169,110,0.2); border: 1px solid rgba(201,169,110,0.4);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; color: var(--gold); font-size: 0.9rem;
+  }
+  .why-feature-text h4 { color: var(--gold-light); font-size: 0.95rem; font-weight: 500; }
+  .why-feature-text p { color: rgba(255,255,255,0.6); font-size: 0.85rem; line-height: 1.5; margin-top: 0.2rem; }
+  .why-us-right { display: flex; flex-direction: column; gap: 1rem; }
+  .rating-card {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(201,169,110,0.2);
+    border-radius: 12px; padding: 1.5rem;
+  }
+  .stars { color: var(--gold); font-size: 1.1rem; letter-spacing: 2px; }
+  .rating-num { font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--gold); margin: 0.3rem 0; }
+  .rating-card p { color: rgba(255,255,255,0.6); font-size: 0.85rem; }
+  .review-card {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(201,169,110,0.2);
+    border-radius: 12px; padding: 1.2rem 1.5rem;
+  }
+  .review-card blockquote { color: rgba(255,255,255,0.8); font-size: 0.9rem; line-height: 1.6; font-style: italic; }
+  .review-card cite { color: var(--gold); font-size: 0.8rem; font-style: normal; display: block; margin-top: 0.5rem; }
+
+  /* BOOKING */
+  .booking-section {
+    background: var(--cream); padding: 5rem 3rem;
+    text-align: center;
+  }
+  .booking-section .section-title { margin-bottom: 0.5rem; }
+  .booking-section > p { color: var(--text-muted); margin-bottom: 3rem; font-size: 1rem; }
+  .booking-wrapper {
+    background: var(--white); border: 1px solid var(--gold-light);
+    border-radius: 24px; padding: 3rem; max-width: 700px;
+    margin: 0 auto; text-align: left;
+    box-shadow: 0 20px 60px rgba(61,43,31,0.08);
+  }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
+  .form-group.full { grid-column: 1 / -1; }
+  .form-group label {
+    font-size: 0.8rem; font-weight: 500; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  .form-group input, .form-group select, .form-group textarea {
+    border: 1.5px solid var(--gold-light); border-radius: 10px;
+    padding: 0.75rem 1rem; font-size: 0.95rem; font-family: inherit;
+    color: var(--charcoal); background: var(--cream);
+    outline: none; transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--gold);
+  }
+  .form-group select { cursor: pointer; }
+  .form-group textarea { resize: vertical; min-height: 80px; }
+  .submit-btn {
+    width: 100%; background: var(--gold); color: var(--white);
+    border: none; padding: 1rem; border-radius: 12px;
+    font-size: 1rem; font-weight: 500; cursor: pointer;
+    transition: all 0.2s; margin-top: 0.5rem;
+    letter-spacing: 0.04em;
+  }
+  .submit-btn:hover { background: var(--gold-dark); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(201,169,110,0.35); }
+  .form-note { text-align: center; color: var(--text-muted); font-size: 0.8rem; margin-top: 1rem; }
+
+  /* SUCCESS */
+  .success-msg {
+    display: none; text-align: center; padding: 2rem;
+  }
+  .success-msg .check {
+    width: 60px; height: 60px; border-radius: 50%;
+    background: #e6f7ee; margin: 0 auto 1rem;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem; color: #27ae60;
+  }
+  .success-msg h3 { color: var(--brown); font-family: 'Playfair Display', serif; font-size: 1.5rem; }
+  .success-msg p { color: var(--text-muted); margin-top: 0.5rem; }
+
+  /* CONTACT */
+  .contact-section { background: var(--white); padding: 5rem 3rem; }
+  .contact-inner { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+  .contact-info h2 { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--brown); margin-bottom: 1.5rem; }
+  .contact-item { display: flex; gap: 1rem; margin-bottom: 1.5rem; align-items: flex-start; }
+  .contact-icon {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--rose-light); display: flex; align-items: center;
+    justify-content: center; font-size: 1.1rem; flex-shrink: 0;
+  }
+  .contact-item-text h4 { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.2rem; }
+  .contact-item-text p, .contact-item-text a {
+    font-size: 0.95rem; color: var(--brown); text-decoration: none;
+  }
+  .contact-item-text a:hover { color: var(--gold); }
+  .hours-grid { background: var(--cream); border-radius: 12px; padding: 1.5rem; }
+  .hours-grid h3 { font-size: 0.9rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1rem; }
+  .hour-row { display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: 1px solid var(--gold-light); font-size: 0.9rem; }
+  .hour-row:last-child { border: none; }
+  .hour-row .day { color: var(--text-muted); }
+  .hour-row .time { color: var(--brown); font-weight: 500; }
+  .open-badge { background: #e6f7ee; color: #27ae60; font-size: 0.75rem; padding: 0.2rem 0.6rem; border-radius: 1rem; margin-left: 0.5rem; }
+
+  /* FOOTER */
+  footer {
+    background: var(--charcoal); color: rgba(255,255,255,0.6);
+    text-align: center; padding: 2rem 3rem;
+    font-size: 0.85rem;
+  }
+  footer strong { color: var(--gold); }
+  .footer-links { display: flex; gap: 2rem; justify-content: center; margin-bottom: 1rem; flex-wrap: wrap; }
+  .footer-links a { color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.8rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* PHONE CTA */
+  .phone-cta {
+    display: flex; align-items: center; gap: 1rem;
+    background: var(--rose-light); border: 1px solid #F5C4BE;
+    border-radius: 12px; padding: 1rem 1.5rem; margin-top: 1.5rem;
+  }
+  .phone-cta .ph-icon { font-size: 1.5rem; }
+  .phone-cta a {
+    color: var(--brown); font-size: 1.1rem; font-weight: 500;
+    text-decoration: none; display: block;
+  }
+  .phone-cta small { color: var(--text-muted); font-size: 0.8rem; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 3.5rem 1.5rem; }
+    .why-us { grid-template-columns: 1fr; padding: 2.5rem 1.5rem; }
+    .contact-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .form-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.5rem; }
+    .booking-wrapper { padding: 1.5rem; }
+    .trust-bar { gap: 1.5rem; padding: 1rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Nikhar <span>Beauty</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#booking">Book Now</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#booking" class="nav-cta">Book Appointment</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Mehsana's Most Trusted Salon · 4.9★ (143 Reviews)</div>
+  <h1>
+    Look Your Best,<br>
+    <em>Feel Extraordinary</em>
+  </h1>
+  <p>Premium hair, beauty, bridal & nail services in the heart of Mehsana. Walk in and leave transformed.</p>
+  <div class="hero-btns">
+    <a href="#booking" class="btn-primary">Book Your Appointment →</a>
+    <a href="tel:07984794977" class="btn-secondary">📞 Call Now</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="num">4.9★</div>
+      <div class="label">Google Rating</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">143+</div>
+      <div class="label">Happy Reviews</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">15+</div>
+      <div class="label">Services Offered</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">100%</div>
+      <div class="label">Satisfaction</div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item">Bridal Specialists</div>
+  <div class="trust-item">Keratin & Hair Colour</div>
+  <div class="trust-item">Nail Art & Makeover</div>
+  <div class="trust-item">Open Till 9 PM</div>
+  <div class="trust-item">Palavasna, Mehsana</div>
+</div>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="services-header">
+    <span class="section-tag">What We Offer</span>
+    <h2 class="section-title">All Your Beauty Needs,<br><em>Under One Roof</em></h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">💇‍♀️</div>
+      <h3>Haircut & Styling</h3>
+      <p>Precision cuts, blowdry, and hairstyling for every occasion</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🎨</div>
+      <h3>Hair Colour & Highlights</h3>
+      <p>Balayage, ombre, box dye, and global colour by expert colourists</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✨</div>
+      <h3>Keratin Treatment</h3>
+      <p>Smoothing, straightening and intensive repair treatments</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">👰</div>
+      <h3>Bridal Packages</h3>
+      <p>Full bridal makeup, hair and complete makeover for your big day</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💅</div>
+      <h3>Nail Art</h3>
+      <p>Artistic nail designs, manicure and pedicure services</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🌸</div>
+      <h3>Body Waxing</h3>
+      <p>Comfortable, hygienic full-body and facial waxing</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💄</div>
+      <h3>Makeup Services</h3>
+      <p>Party makeup, photoshoot looks, and everyday glam</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🧴</div>
+      <h3>Hair Treatments</h3>
+      <p>Deep conditioning, regrowth treatment and scalp care</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="about" style="background: var(--cream); padding: 5rem 2rem;">
+  <div class="why-us">
+    <div class="why-us-left">
+      <span class="section-tag" style="color: var(--gold);">Why Choose Us</span>
+      <h2 class="section-title">Where Expertise Meets <em>Elegance</em></h2>
+      <p>Nikhar Beauty Salon in Palavasna, Mehsana is where professional skill and genuine care come together. From everyday trims to bridal transformations — we deliver results.</p>
+      <div class="why-features">
+        <div class="why-feature">
+          <div class="why-feature-dot">✦</div>
+          <div class="why-feature-text">
+            <h4>Professional Artists</h4>
+            <p>Maya didi and our trained team bring years of hands-on expertise to every client</p>
+          </div>
+        </div>
+        <div class="why-feature">
+          <div class="why-feature-dot">✦</div>
+          <div class="why-feature-text">
+            <h4>Premium Products Only</h4>
+            <p>We use high-quality, salon-grade products for lasting results that protect your hair</p>
+          </div>
+        </div>
+        <div class="why-feature">
+          <div class="why-feature-dot">✦</div>
+          <div class="why-feature-text">
+            <h4>Hygienic & Welcoming</h4>
+            <p>Clean, comfortable environment where every client feels at home and pampered</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="why-us-right">
+      <div class="rating-card">
+        <div class="stars">★★★★★</div>
+        <div class="rating-num">4.9</div>
+        <p>Based on 143 Google Reviews — one of the highest-rated salons in Mehsana</p>
+      </div>
+      <div class="review-card">
+        <blockquote>"She done very professional hair color 😊 highly recommend this place."</blockquote>
+        <cite>— Google Review ★★★★★</cite>
+      </div>
+      <div class="review-card">
+        <blockquote>"Maya didi is the best makeup artist. I just love her work!"</blockquote>
+        <cite>— Google Review ★★★★★</cite>
+      </div>
+      <div class="review-card">
+        <blockquote>"The staff is very cooperative and I really enjoyed their service."</blockquote>
+        <cite>— Google Review ★★★★★</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking-section" id="booking">
+  <span class="section-tag">Reserve Your Slot</span>
+  <h2 class="section-title">Book Your <em>Appointment</em></h2>
+  <p>Fill in the form below and we'll confirm your booking via call or WhatsApp.</p>
+
+  <div class="booking-wrapper">
+    <div id="booking-form">
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Your Full Name *</label>
+          <input type="text" id="name" placeholder="e.g. Priya Sharma" required>
+        </div>
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" id="phone" placeholder="e.g. 98765 43210" required>
+        </div>
+        <div class="form-group">
+          <label>Preferred Date *</label>
+          <input type="date" id="date" required>
+        </div>
+        <div class="form-group">
+          <label>Preferred Time *</label>
+          <select id="time">
+            <option value="">Select a time</option>
+            <option>10:00 AM</option>
+            <option>11:00 AM</option>
+            <option>12:00 PM</option>
+            <option>1:00 PM</option>
+            <option>2:00 PM</option>
+            <option>3:00 PM</option>
+            <option>4:00 PM</option>
+            <option>5:00 PM</option>
+            <option>6:00 PM</option>
+            <option>7:00 PM</option>
+            <option>8:00 PM</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label>Service Required *</label>
+          <select id="service">
+            <option value="">Select a service</option>
+            <option>Haircut & Styling</option>
+            <option>Hair Colour / Highlights</option>
+            <option>Balayage / Ombre</option>
+            <option>Keratin Treatment</option>
+            <option>Bridal Makeup & Hair</option>
+            <option>Party Makeup</option>
+            <option>Nail Art / Manicure / Pedicure</option>
+            <option>Body Waxing</option>
+            <option>Hair Treatment / Conditioning</option>
+            <option>Blowdry & Straightening</option>
+            <option>Braids / Dreadlocks</option>
+            <option>Full Makeover Package</option>
+            <option>Other / Multiple Services</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label>Any Special Requests? (Optional)</label>
+          <textarea id="notes" placeholder="Tell us anything specific – e.g. bridal date, hair type, allergies..."></textarea>
+        </div>
+      </div>
+      <button class="submit-btn" onclick="submitBooking()">✨ Confirm My Appointment</button>
+      <p class="form-note">📞 We'll call you at <strong>07984 794977</strong> to confirm your slot within 2 hours.</p>
+    </div>
+
+    <div class="success-msg" id="success-msg">
+      <div class="check">✓</div>
+      <h3>Booking Request Received!</h3>
+      <p>Thank you! Our team at Nikhar Beauty Salon will call you at your number to confirm the appointment. We look forward to seeing you!</p>
+      <p style="margin-top:1rem; font-size:0.85rem; color:var(--text-muted);">Questions? Call us at <a href="tel:07984794977" style="color:var(--gold);">079847 94977</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="contact-info">
+      <h2>Find Us in Mehsana</h2>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div class="contact-item-text">
+          <h4>Address</h4>
+          <p>6, Kuldev Anand Apartment,<br>Palavasna Cir, near Janpath Hotel,<br>Palavasna, Mehsana – 384003</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div class="contact-item-text">
+          <h4>Call / WhatsApp</h4>
+          <a href="tel:07984794977">079847 94977</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">⏰</div>
+        <div class="contact-item-text">
+          <h4>Open Now</h4>
+          <p>Open · Closes 9 PM</p>
+        </div>
+      </div>
+      <div class="phone-cta">
+        <div class="ph-icon">📱</div>
+        <div>
+          <a href="tel:07984794977">079847 94977</a>
+          <small>Call to book instantly</small>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="hours-grid">
+        <h3>Working Hours</h3>
+        <div class="hour-row">
+          <span class="day">Monday</span>
+          <span class="time">10:00 AM – 9:00 PM</span>
+        </div>
+        <div class="hour-row">
+          <span class="day">Tuesday</span>
+          <span class="time">10:00 AM – 9:00 PM</span>
+        </div>
+        <div class="hour-row">
+          <span class="day">Wednesday</span>
+          <span class="time">10:00 AM – 9:00 PM</span>
+        </div>
+        <div class="hour-row">
+          <span class="day">Thursday</span>
+          <span class="time">10:00 AM – 9:00 PM</span>
+        </div>
+        <div class="hour-row">
+          <span class="day">Friday <span class="open-badge">Open</span></span>
+          <span class="time">10:00 AM – 9:00 PM</span>
+        </div>
+        <div class="hour-row">
+          <span class="day">Saturday</span>
+          <span class="time">10:00 AM – 9:00 PM</span>
+        </div>
+        <div class="hour-row">
+          <span class="day">Sunday</span>
+          <span class="time">10:00 AM – 9:00 PM</span>
+        </div>
+      </div>
+
+      <div style="margin-top: 1.5rem; background: var(--cream); border-radius: 12px; overflow: hidden; border: 1px solid var(--gold-light);">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3666.3!2d72.396!3d23.591!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395c412fdc4ac571%3A0xe2c0b2550c196f9e!2sNikhar%20Beauty%20Salon!5e0!3m2!1sen!2sin!4v1"
+          width="100%" height="200" style="border:0; display:block;" allowfullscreen loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#booking">Book Now</a>
+    <a href="#contact">Contact</a>
+    <a href="tel:07984794977">📞 079847 94977</a>
+  </div>
+  <p>&copy; 2026 <strong>Nikhar Beauty Salon</strong> · Palavasna, Mehsana, Gujarat · All rights reserved.</p>
+  <p style="margin-top:0.4rem; font-size:0.75rem; opacity:0.5;">Designed with ♥ for excellence in beauty</p>
+</footer>
+
+<script>
+  function submitBooking() {
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const date = document.getElementById('date').value;
+    const time = document.getElementById('time').value;
+    const service = document.getElementById('service').value;
+
+    if (!name || !phone || !date || !time || !service) {
+      alert('Please fill in all required fields before confirming your appointment.');
+      return;
+    }
+
+    document.getElementById('booking-form').style.display = 'none';
+    const msg = document.getElementById('success-msg');
+    msg.style.display = 'block';
+
+    const whatsappText = `Hello Nikhar Beauty Salon! I'd like to book an appointment.%0AName: ${encodeURIComponent(name)}%0APhone: ${encodeURIComponent(phone)}%0ADate: ${encodeURIComponent(date)}%0ATime: ${encodeURIComponent(time)}%0AService: ${encodeURIComponent(service)}`;
+    const whatsappUrl = `https://wa.me/917984794977?text=${whatsappText}`;
+    setTimeout(() => { window.open(whatsappUrl, '_blank'); }, 800);
+  }
+
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('date').setAttribute('min', today);
+</script>
+</body>
+</html>
